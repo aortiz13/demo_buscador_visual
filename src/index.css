@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mely-pink: #d9a7c7;
+  --color-mely-pink-dark: #ca89ac;
+  --color-mely-pink-light: #f8e1ec;
+  --color-mely-hot: #e91e8c;
+  --color-mely-gradient-start: #ca89ac;
+  --color-mely-gradient-end: #d9a7c7;
+  --color-surface: #ffffff;
+  --color-surface-light: #fafafa;
+  --color-surface-hover: #f5f5f5;
+  --color-border: #e5e5e5;
+  --color-border-dark: #343434;
+  --color-text-primary: #000000;
+  --color-text-body: #343434;
+  --color-text-secondary: #666666;
+  --color-text-muted: #999999;
+  --font-family-body: "Lato", "Helvetica", "Arial", sans-serif;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background: #ffffff;
+  color: var(--color-text-body);
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(217, 167, 199, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(217, 167, 199, 0.7);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Spinner */
+.spinner {
+  border: 3px solid #f0f0f0;
+  border-top-color: var(--color-mely-pink-dark);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Product card */
+.product-card {
+  transition: all 0.3s ease;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed #d9a7c7;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-active {
+  border-color: var(--color-mely-pink-dark);
+  background: rgba(248, 225, 236, 0.3);
+}
+
+/* Category pills */
+.category-pill {
+  transition: all 0.2s ease;
+}
+
+.category-pill:hover {
+  background: var(--color-mely-pink-light);
+  color: var(--color-text-body);
+}
+
+.category-pill.active {
+  background: linear-gradient(135deg, var(--color-mely-gradient-start), var(--color-mely-gradient-end));
+  color: white;
+  border-color: transparent;
+}
+
+/* Score badge */
+.score-badge {
+  background: linear-gradient(135deg, var(--color-mely-pink-dark), var(--color-mely-hot));
+  color: white;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Btn primary */
+.btn-primary {
+  background: var(--color-text-primary);
+  color: #fff;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #333;
+}
+
+/* Staggered animations */
+.stagger-1 {
+  animation-delay: 0.03s;
+}
+
+.stagger-2 {
+  animation-delay: 0.06s;
+}
+
+.stagger-3 {
+  animation-delay: 0.09s;
+}
+
+.stagger-4 {
+  animation-delay: 0.12s;
+}
+
+.stagger-5 {
+  animation-delay: 0.15s;
+}
+
+.stagger-6 {
+  animation-delay: 0.18s;
+}
+
+.stagger-7 {
+  animation-delay: 0.21s;
+}
+
+.stagger-8 {
+  animation-delay: 0.24s;
+}
